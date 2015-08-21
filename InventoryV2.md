@@ -4,13 +4,7 @@ The code is located in `coUserver/gameServer/inventory_new.dart`
 
 # Usage
 
-The `InventoryV2` class has the following static methods, which cover most of the inventory usage:
-
-### `Future<InventoryV2> getInventory(String email)`
-
-Not usually needed outside of the `InventoryV2` file
- 
-- `email` - String representing the email address of the user owning the inventory to return
+## The `InventoryV2` class has the following static methods, which cover most of the inventory usage:
 
 ### `Future<bool> addItemToUser(WebSocket userSocket, String email, Map item, int count, [String fromObject])`
 
@@ -20,7 +14,7 @@ Adds the item to the user's inventory, and notifies the client
 - `email` - String representing the email address of the user owning the inventory to add the item to
 - `item` - Map of the item to add
 - `count` - How many to add
-- `fromObject` - Used in the client to show where on the street the item came from. Defaults to `_self` if not provided, meaning the user created it (no street interaction)
+- `fromObject` - **(Optional)** Used in the client to show where on the street the item came from. Defaults to `_self` if not provided, meaning the user created it (no street interaction)
 
 Returns how many items were successfully added (in case some could not fit, and the calling function can decide how to handle the remaining items)
 
@@ -34,6 +28,31 @@ Adds the item to the user's inventory, and notifies the client
 - `count` - How many to take
 
 Returns how many items were successfully taken (in case they didn't have enough, and the calling function can decide how to handle the remaining items)
+
+### `Future<InventoryV2> getInventory(String email)`
+
+Not usually needed outside of the `InventoryV2` file
+ 
+- `email` - String representing the email address of the user owning the inventory to return
+
+## And the following non-static methods, which must be called on the result of `getInventory()` when used externally.
+
+### `List<Map> getItems()`
+
+Returns a list of maps (one per slot) representing the inventory.
+
+### `bool containsItem(String itemType, [int count])`
+
+- `itemType` - Type of the item to look for
+- `count` - **(Optional)** How many they must have for the result to be `true`. Defaults to 1 if not provided (whether they have the item at all)
+
+Returns `true` if the inventory contains at least the number of the item given, or `false` if it does not.
+
+### `int countItem(String itemType])`
+
+- `itemType` - Type of the item to look for
+
+Returns how many of the given item the inventory contains.
 
 # Internals
 
